@@ -22,7 +22,7 @@ const menuItems = ref([
           alt="Dubai Police logo"
         />
         <!-- Vuetify Menu placed right after the logo -->
-        <v-menu location="bottom-start">
+        <v-menu location="bottom start">
           <template #activator="{ props: menuProps }">
             <button
               v-bind="menuProps"

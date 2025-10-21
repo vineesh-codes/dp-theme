@@ -4,6 +4,7 @@ import './assets/styles/tailwind.css'
 import App from './App.vue'
 
 // Vuetify setup
+// @ts-ignore: no type declarations for vuetify styles in this project
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
