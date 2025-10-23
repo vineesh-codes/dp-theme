@@ -1,0 +1,93 @@
+/* Dubai font family */
+@font-face {
+  font-family: 'Dubai';
+  src: url('../fonts/Dubai/DubaiRegular.eot');
+  src: url('../fonts/Dubai/DubaiRegular.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Dubai/DubaiRegular.woff2') format('woff2'),
+       url('../fonts/Dubai/DubaiRegular.woff') format('woff'),
+       url('../fonts/Dubai/DubaiRegular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dubai';
+  src: url('../fonts/Dubai/DubaiLight.eot');
+  src: url('../fonts/Dubai/DubaiLight.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Dubai/DubaiLight.woff2') format('woff2'),
+       url('../fonts/Dubai/DubaiLight.woff') format('woff'),
+       url('../fonts/Dubai/DubaiLight.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dubai';
+  src: url('../fonts/Dubai/DubaiMedium.eot');
+  src: url('../fonts/Dubai/DubaiMedium.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Dubai/DubaiMedium.woff2') format('woff2'),
+       url('../fonts/Dubai/DubaiMedium.woff') format('woff'),
+       url('../fonts/Dubai/DubaiMedium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dubai';
+  src: url('../fonts/Dubai/DubaiBold.eot');
+  src: url('../fonts/Dubai/DubaiBold.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Dubai/DubaiBold.woff2') format('woff2'),
+       url('../fonts/Dubai/DubaiBold.woff') format('woff'),
+       url('../fonts/Dubai/DubaiBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bukra (29LT Bukra) font family */
+@font-face {
+  font-family: 'Bukra';
+  src: url('../fonts/Bukra/EOT/29ltbukraregular.eot');
+  src: url('../fonts/Bukra/EOT/29ltbukraregular.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Bukra/OTF/29ltbukraregular.otf') format('opentype'),
+       url('../fonts/Bukra/TTF/29ltbukraregular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bukra';
+  src: url('../fonts/Bukra/EOT/29ltbukralight.eot');
+  src: url('../fonts/Bukra/EOT/29ltbukralight.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Bukra/OTF/29ltbukralight.otf') format('opentype'),
+       url('../fonts/Bukra/TTF/29ltbukralight.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bukra';
+  src: url('../fonts/Bukra/EOT/29ltbukrabold.eot');
+  src: url('../fonts/Bukra/EOT/29ltbukrabold.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Bukra/OTF/29ltbukrabold.otf') format('opentype'),
+       url('../fonts/Bukra/TTF/29ltbukrabold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bukra';
+  src: url('../fonts/Bukra/EOT/29ltbukrabolditalic.eot');
+  src: url('../fonts/Bukra/EOT/29ltbukrabolditalic.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/Bukra/OTF/29ltbukrabolditalic.otf') format('opentype'),
+       url('../fonts/Bukra/TTF/29ltbukrabolditalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
