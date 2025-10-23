@@ -1,91 +1,105 @@
-.header-block {
-    max-width: 1600px;
-    margin: 0 auto;
-    height: 112px;
+.header-main-div {
+    width: 100%;
+    position: fixed;
+    top: 0;
 
-    .user-info {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+    .header-block {
+        max-width: 1600px;
+        margin: 0 auto;
+        height: 112px;
 
-        .user-name {
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .user-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            box-shadow: 0 10px 12px -2px rgba(16, 24, 40, 0.08), 0 4px 4px -2px rgba(16, 24, 40, 0.03);
-            border: 2px solid var(--white);
-            position: relative;
-
-          
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
-
-    }
-
-    .header-checkin-status {
-        background-color: var(--black-transparent);
-        border-radius: 12px;
-        border-color: 1px solid var(--primary-color);
-        display: flex;
-        align-items: center;
-        gap: 16px;
-
-        .checkin-status {
+        .user-info {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 2px;
+            align-items: center;
+            gap: 10px;
 
-            .checkin-title {
-                font-family: var(--primary-font);
-                color: var(--gray-350);
-                font-size: 8px;
-                font-weight: 700;
-                display: flex;
-                align-items: center;
-                gap: 4px;
+            .user-name {
+                font-size: 14px;
+                font-weight: 500;
+            }
 
-                .status-indicator{
-                    width: 10px;
-                    height: 10px;
-                    border-radius: 100%;
-                    &.active{background-color: var(--color-success);}
-                    &.inactive{background-color: var(--gray-350);}
-                        
+            .user-avatar {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                box-shadow: 0 10px 12px -2px rgba(16, 24, 40, 0.08), 0 4px 4px -2px rgba(16, 24, 40, 0.03);
+                border: 2px solid var(--white);
+                position: relative;
+
+
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
                 }
             }
 
-            .checkin-details {
-                font-family: var(--secondary-font);
-                color: var(--white);
-                font-size:13px;
-                font-weight: 500;
+        }
+
+        .header-checkin-status {
+            background-color: var(--black-transparent);
+            border-radius: 12px;
+            border-color: 1px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .checkin-status {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+
+                .checkin-title {
+                    font-family: var(--primary-font);
+                    color: var(--gray-350);
+                    font-size: 8px;
+                    font-weight: 700;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+
+                    .status-indicator {
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 100%;
+
+                        &.active {
+                            background-color: var(--color-success);
+                        }
+
+                        &.inactive {
+                            background-color: var(--gray-350);
+                        }
+
+                    }
+                }
+
+                .checkin-details {
+                    font-family: var(--secondary-font);
+                    color: var(--white);
+                    font-size: 13px;
+                    font-weight: 500;
+                }
             }
         }
+
+        .header-menu {
+            background-color: var(--secondary-green);
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            padding: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            /* clip ripple */
+            color: #fff;
+            /* Vuetify ripple uses currentColor */
+
+        }
+
+
     }
-
-    .header-menu{
-        background-color: var(--secondary-green);
-        border-radius: 12px;
-        width: 48px;
-        height: 48px;
-        padding: 10px;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden; /* clip ripple */
-        color: #fff; /* Vuetify ripple uses currentColor */
-   
-    }
-
-
 }

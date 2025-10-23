@@ -1,0 +1,202 @@
+// ---- SCSS variables (optional helpers)
+$sidebar-open: 360px;
+$sidebar-collapsed: 56px;
+
+.sidebar {
+  // expose as CSS vars (so runtime toggles still work)
+  --sidebar-open: #{$sidebar-open};
+  --sidebar-collapsed: #{$sidebar-collapsed};
+
+  height: 100%;
+  width: var(--sidebar-open);
+  background: var(--white);
+  color: var(--text-color);
+  border-inline-end: 1px solid rgba(0, 0, 0, 0.06);
+  transition: width 180ms ease;
+
+  &.collapsed {
+    width: var(--sidebar-collapsed);
+
+    .logo.right {
+      display: none;
+    }
+    .sidebar-logos{
+        display: none;
+    }
+
+    .label {
+      display: none;
+    }
+
+    .nav-item:hover .hover-flyout {
+      display: inline-flex;
+    }
+
+    .toggle-btn{
+        background-color: var(--white);
+    }
+  }
+
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+.sidebar-header{
+    display: flex;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+  }
+
+  .sidebar-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+
+
+  .toggle-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--secondary-green);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav {
+    overflow-y: auto;
+    overflow-x: visible; // allow hover flyout to overlap outside
+    padding: 8px 8px 16px 8px;
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .nav-item {
+        position: relative;
+
+        .nav-link {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 24px 1fr auto;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 12px;
+          border-radius: 8px;
+          background: transparent;
+          border: none;
+          color: inherit;
+          text-align: start;
+          cursor: pointer;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.04);
+          }
+        }
+
+        .icon-wrap {
+          width: 24px;
+          height: 24px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .icon {
+          width: 20px;
+          height: 20px;
+          object-fit: contain;
+        }
+
+        .label {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .caret {
+          transform: rotate(0deg);
+          transition: transform 160ms ease;
+          color: var(--gray-350);
+
+          &.open {
+            transform: rotate(180deg);
+          }
+        }
+
+        .submenu {
+          overflow: hidden;
+          padding-inline-start: 44px;
+
+          .submenu-item {
+            margin: 4px 0;
+          }
+
+          .submenu-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+              background: rgba(0, 0, 0, 0.04);
+            }
+          }
+
+          .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--secondary-green);
+          }
+        }
+
+        // Collapsed hover flyout
+        .hover-flyout {
+          display: none;
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          inset-inline-end: calc(100% + 12px);
+          background: var(--black);
+          color: var(--white);
+          padding: 6px 10px;
+          border-radius: 8px;
+          white-space: nowrap;
+          font-size: 12px;
+          line-height: 1;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+          z-index: 1000; // overlap app content
+          pointer-events: none;
+
+          &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            inset-inline-start: -6px; // small connector triangle
+            width: 10px;
+            height: 10px;
+            background: var(--black);
+          }
+        }
+      }
+    }
+  }
+}

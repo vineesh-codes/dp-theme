@@ -32,6 +32,7 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
+  <div class="header-main-div">
   <header class="header-block flex items-center">
 
 <div class="flex flex-row w-full">
@@ -97,17 +98,9 @@ onUnmounted(() => clearInterval(timer))
 </div>
 
 
-    <div class="mx-auto max-w-7xl h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-      <div class="flex items-center gap-3 min-w-0">
-       
-
-
-      </div>
-
-
-
-    </div>
+   
   </header>
+  </div>
 </template>
 
 <style scoped></style>
