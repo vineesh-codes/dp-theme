@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import calendarIcon from '../../assets/images/header/calendar.svg'
 
 type MenuItem = {
@@ -22,6 +22,47 @@ type MenuChild = {
 
 const isCollapsed = ref(false)
 const openGroups = ref<Set<string>>(new Set())
+const pageDirection = ref<'rtl' | 'ltr'>('rtl')
+let directionObserver: MutationObserver | null = null
+
+const updateDirection = () => {
+  if (typeof document === 'undefined') return
+  const dir = document.documentElement.getAttribute('dir')
+  if (dir === 'rtl' || dir === 'ltr') {
+    pageDirection.value = dir
+    return
+  }
+  if (typeof window !== 'undefined') {
+    const stored = window.localStorage.getItem('pageDirection')
+    if (stored === 'rtl' || stored === 'ltr') {
+      pageDirection.value = stored
+    }
+  }
+}
+
+onMounted(() => {
+  updateDirection()
+  if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+    directionObserver = new MutationObserver(updateDirection)
+    directionObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['dir'],
+    })
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', updateDirection)
+  }
+})
+
+onBeforeUnmount(() => {
+  directionObserver?.disconnect()
+  directionObserver = null
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('storage', updateDirection)
+  }
+})
+
+const tooltipLocation = computed(() => (pageDirection.value === 'rtl' ? 'left' : 'right'))
 
 const toggleCollapse = () => {
   isCollapsed.value = !isCollapsed.value
@@ -253,33 +294,41 @@ const onAfterLeave = (el: Element) => {
       <nav class="nav" role="navigation">
         <ul class="nav-list">
           <li v-for="item in menu" :key="item.id" class="nav-item" :class="{ group: item.children }">
-            <button
-              class="nav-link"
-              :aria-expanded="item.children ? openGroups.has(item.id) : undefined"
-              @click="item.children ? toggleGroup(item.id) : undefined"
+            <v-tooltip
+              :text="item.title"
+              :location="tooltipLocation"
+              :disabled="!isCollapsed"
             >
-              <span class="icon-wrap" aria-hidden="true">
-                <img
-                  v-if="item.icon?.type === 'image'"
-                  :src="item.icon.value"
-                  class="icon icon--image"
-                  alt=""
-                />
-                <i
-                  v-else-if="item.icon?.type === 'class'"
-                  :class="['icon', 'icon--font', item.icon.value]"
-                ></i>
-              </span>
-              <span class="label" :title="item.title">{{ item.title }}</span>
-              <span v-if="item.children" class="caret" :class="{ open: openGroups.has(item.id) }" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </button>
-
-            <!-- Hover flyout label when collapsed -->
-            <span class="hover-flyout">{{ item.title }}</span>
+              <template #activator="{ props: tooltipProps }">
+                <button
+                  class="nav-link"
+                  v-bind="tooltipProps"
+                  :title="item.title"
+                  :aria-label="item.title"
+                  :aria-expanded="item.children ? openGroups.has(item.id) : undefined"
+                  @click="item.children ? toggleGroup(item.id) : undefined"
+                >
+                  <span class="icon-wrap" aria-hidden="true">
+                    <img
+                      v-if="item.icon?.type === 'image'"
+                      :src="item.icon.value"
+                      class="icon icon--image"
+                      alt=""
+                    />
+                    <i
+                      v-else-if="item.icon?.type === 'class'"
+                      :class="['icon', 'icon--font', item.icon.value]"
+                    ></i>
+                  </span>
+                  <span class="label" :title="item.title">{{ item.title }}</span>
+                  <span v-if="item.children" class="caret" :class="{ open: openGroups.has(item.id) }" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+              </template>
+            </v-tooltip>
 
             <!-- Level 2 submenu with animated open/close -->
             <Transition
@@ -292,22 +341,36 @@ const onAfterLeave = (el: Element) => {
             >
               <ul v-if="item.children && openGroups.has(item.id)" class="submenu">
                 <li v-for="child in item.children" :key="child.id" class="submenu-item">
-                  <a href="#" class="submenu-link">
-                    <span class="submenu-icon" aria-hidden="true">
-                      <img
-                        v-if="child.icon?.type === 'image'"
-                        :src="child.icon.value"
-                        class="icon icon--image"
-                        alt=""
-                      />
-                      <i
-                        v-else-if="child.icon?.type === 'class'"
-                        :class="['icon', 'icon--font', child.icon.value]"
-                      ></i>
-                      <span v-else class="dot"></span>
-                    </span>
-                    <span class="label" :title="child.title">{{ child.title }}</span>
-                  </a>
+                  <v-tooltip
+                    :text="child.title"
+                    :location="tooltipLocation"
+                    :disabled="!isCollapsed"
+                  >
+                    <template #activator="{ props: submenuTooltipProps }">
+                      <a
+                        href="#"
+                        class="submenu-link"
+                        v-bind="submenuTooltipProps"
+                        :title="child.title"
+                        :aria-label="child.title"
+                      >
+                        <span class="submenu-icon" aria-hidden="true">
+                          <img
+                            v-if="child.icon?.type === 'image'"
+                            :src="child.icon.value"
+                            class="icon icon--image"
+                            alt=""
+                          />
+                          <i
+                            v-else-if="child.icon?.type === 'class'"
+                            :class="['icon', 'icon--font', child.icon.value]"
+                          ></i>
+                          <span v-else class="dot"></span>
+                        </span>
+                        <span class="label" :title="child.title">{{ child.title }}</span>
+                      </a>
+                    </template>
+                  </v-tooltip>
                 </li>
               </ul>
             </Transition>

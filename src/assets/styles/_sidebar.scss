@@ -37,13 +37,6 @@ $sidebar-collapsed: 56px;
         }
       }
     }
-
-
-    .nav-item:hover .hover-flyout {
-      visibility: visible;
-      opacity: 1;
-    }
-
     .toggle-btn{
         background-color: var(--white);
     }
@@ -207,6 +200,7 @@ $sidebar-collapsed: 56px;
           overflow: hidden;
           .submenu-item {
             margin: 4px 0;
+            position: relative;
           }
 
           .submenu-link {
@@ -240,39 +234,6 @@ $sidebar-collapsed: 56px;
           }
         }
 
-        // Collapsed hover flyout
-        .hover-flyout {
-          display: inline-flex;
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          inset-inline-start: auto;
-          inset-inline-end: calc(100% + 12px);
-          background: var(--black);
-          color: var(--white);
-          padding: 6px 10px;
-          border-radius: 8px;
-          white-space: nowrap;
-          font-size: 12px;
-          line-height: 1;
-          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
-          z-index: 1000; // overlap app content
-          pointer-events: none;
-          opacity: 0;
-          visibility: hidden;
-          transition: none;
-
-          &::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%) rotate(45deg);
-            inset-inline-start: -6px; // small connector triangle
-            width: 10px;
-            height: 10px;
-            background: var(--black);
-          }
-        }
       }
     }
   }

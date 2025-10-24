@@ -5,6 +5,20 @@ import iconAr from '../../assets/images/header/ar.png'
 
 const DIRECTION_STORAGE_KEY = 'pageDirection'
 
+type HTMLElementWithVendorFullscreen = HTMLElement & {
+  webkitRequestFullscreen?: () => Promise<void>
+  mozRequestFullScreen?: () => Promise<void>
+  msRequestFullscreen?: () => Promise<void>
+}
+
+type DocumentWithVendorFullscreen = Document & {
+  webkitExitFullscreen?: () => Promise<void>
+  mozCancelFullScreen?: () => Promise<void>
+  msExitFullscreen?: () => Promise<void>
+  webkitFullscreenElement?: Element | null
+  mozFullScreenElement?: Element | null
+  msFullscreenElement?: Element | null
+}
 
 const menuItems = ref([
   { title: 'Dashboard' },
@@ -63,14 +77,74 @@ const togglePageDirection = () => {
 const languageIcon = computed(() => (pageDirection.value === 'rtl' ? iconEn : iconAr))
 
 let timer: ReturnType<typeof setInterval>
+const getFullscreenElement = () => {
+  if (typeof document === 'undefined') return null
+  const doc = document as DocumentWithVendorFullscreen
+  return (
+    doc.fullscreenElement ||
+    doc.webkitFullscreenElement ||
+    doc.mozFullScreenElement ||
+    doc.msFullscreenElement ||
+    null
+  )
+}
+
+const isFullscreen = ref(false)
+
+const updateFullscreenState = () => {
+  isFullscreen.value = Boolean(getFullscreenElement())
+}
+
+const toggleFullscreen = async () => {
+  if (typeof document === 'undefined') {
+    return
+  }
+
+  const doc = document as DocumentWithVendorFullscreen
+  const root = document.documentElement as HTMLElementWithVendorFullscreen
+
+  try {
+    if (!getFullscreenElement()) {
+      if (root.requestFullscreen) {
+        await root.requestFullscreen()
+      } else if (root.webkitRequestFullscreen) {
+        await root.webkitRequestFullscreen()
+      } else if (root.mozRequestFullScreen) {
+        await root.mozRequestFullScreen()
+      } else if (root.msRequestFullscreen) {
+        await root.msRequestFullscreen()
+      }
+    } else if (doc.exitFullscreen) {
+      await doc.exitFullscreen()
+    } else if (doc.webkitExitFullscreen) {
+      await doc.webkitExitFullscreen()
+    } else if (doc.mozCancelFullScreen) {
+      await doc.mozCancelFullScreen()
+    } else if (doc.msExitFullscreen) {
+      await doc.msExitFullscreen()
+    }
+  } catch (err) {
+    console.error('Fullscreen toggle failed', err)
+  }
+}
+
 onMounted(() => {
   restoreDirectionFromStorage()
   applyDirection(pageDirection.value)
   updateTime()
   timer = setInterval(updateTime, 1000)
+  updateFullscreenState()
+  document.addEventListener('fullscreenchange', updateFullscreenState)
+  document.addEventListener('webkitfullscreenchange' as any, updateFullscreenState as EventListener)
+  document.addEventListener('mozfullscreenchange' as any, updateFullscreenState as EventListener)
+  document.addEventListener('MSFullscreenChange' as any, updateFullscreenState as EventListener)
 })
 onUnmounted(() => {
   clearInterval(timer)
+  document.removeEventListener('fullscreenchange', updateFullscreenState)
+  document.removeEventListener('webkitfullscreenchange' as any, updateFullscreenState as EventListener)
+  document.removeEventListener('mozfullscreenchange' as any, updateFullscreenState as EventListener)
+  document.removeEventListener('MSFullscreenChange' as any, updateFullscreenState as EventListener)
 })
 
 
@@ -121,7 +195,13 @@ onUnmounted(() => {
   </v-menu>
 
 
-<div class="header-menu flex justify-center items-center" v-ripple>
+<div
+  class="header-menu flex justify-center items-center"
+  id="full-screen"
+  v-ripple
+  :class="{ active: isFullscreen }"
+  @click="toggleFullscreen"
+>
   <img class="" src="../../assets/images/header/maximize-02.svg"  />
 </div>
 <div class="header-menu flex justify-center items-center" v-ripple>
