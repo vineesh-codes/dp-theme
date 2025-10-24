@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import iconEn from '../../assets/images/header/en.svg'
-import iconAr from '../../assets/images/header/ar.svg'
+import iconAr from '../../assets/images/header/ar.png'
 
 const DIRECTION_STORAGE_KEY = 'pageDirection'
 
