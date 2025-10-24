@@ -143,6 +143,11 @@ $sidebar-collapsed: 56px;
           text-align: start;
           cursor: pointer;
 
+          &.active {
+            background: rgba(0, 135, 85, 0.12);
+            color: var(--secondary-green);
+          }
+
           &:hover {
             background: rgba(0, 0, 0, 0.04);
           }
@@ -211,6 +216,11 @@ $sidebar-collapsed: 56px;
             color: inherit;
             text-decoration: none;
             width: 100%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            text-align: start;
+            font: inherit;
 
             .submenu-icon {
               width: 20px;
@@ -223,6 +233,11 @@ $sidebar-collapsed: 56px;
 
             &:hover {
               background: rgba(0, 0, 0, 0.04);
+            }
+
+            &.active {
+              background: rgba(0, 135, 85, 0.12);
+              color: var(--secondary-green);
             }
           }
 

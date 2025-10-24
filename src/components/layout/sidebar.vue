@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import calendarIcon from '../../assets/images/header/calendar.svg'
+import { useNavigation } from '../../stores/navigation'
 
 type MenuItem = {
   id: string
   title: string
   icon?: MenuIcon
+  route?: string
   children?: MenuChild[]
 }
 
@@ -18,11 +20,13 @@ type MenuChild = {
   id: string
   title: string
   icon?: MenuIcon
+  route: string
 }
 
 const isCollapsed = ref(false)
 const openGroups = ref<Set<string>>(new Set())
 const pageDirection = ref<'rtl' | 'ltr'>('rtl')
+const { activeRoute, setActiveRoute } = useNavigation()
 let directionObserver: MutationObserver | null = null
 
 const updateDirection = () => {
@@ -68,17 +72,56 @@ const toggleCollapse = () => {
   isCollapsed.value = !isCollapsed.value
 }
 
-const toggleGroup = (id: string) => {
+const handleGroupClick = (item: MenuItem) => {
   const set = new Set(openGroups.value)
-  if (set.has(id)) set.delete(id)
-  else set.add(id)
+  if (set.has(item.id)) set.delete(item.id)
+  else set.add(item.id)
   openGroups.value = set
+
+  if (item.route) {
+    setActiveRoute(item.route)
+  } else if (item.children?.length) {
+    const firstChild = item.children[0]
+    if (firstChild) {
+      setActiveRoute(firstChild.route)
+    }
+  }
 }
+
+const handleItemClick = (item: MenuItem) => {
+  if (item.children?.length) {
+    handleGroupClick(item)
+    return
+  }
+  if (item.route) {
+    setActiveRoute(item.route)
+  }
+}
+
+const handleChildClick = (parent: MenuItem, child: MenuChild) => {
+  const set = new Set(openGroups.value)
+  set.add(parent.id)
+  openGroups.value = set
+  setActiveRoute(child.route)
+}
+
+const isMenuItemActive = (item: MenuItem) => {
+  if (item.route && activeRoute.value === item.route) {
+    return true
+  }
+  if (item.children?.length) {
+    return item.children.some((child) => child.route === activeRoute.value)
+  }
+  return false
+}
+
+const isChildActive = (child: MenuChild) => activeRoute.value === child.route
 
 const menu: MenuItem[] = [
   {
     id: 'dashboard',
     title: 'Dashboard',
+    route: '/dashboard',
     icon: {
       type: 'class',
       value: 'mdi mdi-monitor-dashboard',
@@ -87,6 +130,7 @@ const menu: MenuItem[] = [
   {
     id: 'components',
     title: 'Components',
+    route: '/components',
     icon: {
       type: 'class',
       value: 'mdi mdi-puzzle',
@@ -95,6 +139,7 @@ const menu: MenuItem[] = [
       {
         id: 'buttons',
         title: 'Buttons',
+        route: '/components/buttons',
         icon: {
           type: 'class',
           value: 'mdi mdi-gesture-tap-button',
@@ -103,6 +148,7 @@ const menu: MenuItem[] = [
       {
         id: 'inputs',
         title: 'Inputs',
+        route: '/components/inputs',
         icon: {
           type: 'class',
           value: 'mdi mdi-form-textbox',
@@ -111,6 +157,7 @@ const menu: MenuItem[] = [
       {
         id: 'tabs',
         title: 'Tabs',
+        route: '/components/tabs',
         icon: {
           type: 'class',
           value: 'mdi mdi-tab',
@@ -119,6 +166,7 @@ const menu: MenuItem[] = [
       {
         id: 'tables',
         title: 'Tables',
+        route: '/components/tables',
         icon: {
           type: 'class',
           value: 'mdi mdi-table',
@@ -127,6 +175,7 @@ const menu: MenuItem[] = [
       {
         id: 'dialogs',
         title: 'Dialogs',
+        route: '/components/dialogs',
         icon: {
           type: 'class',
           value: 'mdi mdi-message-draw',
@@ -135,6 +184,7 @@ const menu: MenuItem[] = [
       {
         id: 'expansion',
         title: 'Expansion panels',
+        route: '/components/expansion-panels',
         icon: {
           type: 'class',
           value: 'mdi mdi-unfold-more-horizontal',
@@ -143,6 +193,7 @@ const menu: MenuItem[] = [
       {
         id: 'breadcrumbs',
         title: 'Breadcrumbs',
+        route: '/components/breadcrumbs',
         icon: {
           type: 'class',
           value: 'mdi mdi-dots-horizontal-circle',
@@ -151,6 +202,7 @@ const menu: MenuItem[] = [
       {
         id: 'checkboxes',
         title: 'Checkboxes',
+        route: '/components/checkboxes',
         icon: {
           type: 'class',
           value: 'mdi mdi-checkbox-marked-outline',
@@ -159,6 +211,7 @@ const menu: MenuItem[] = [
       {
         id: 'radio-buttons',
         title: 'Radio buttons',
+        route: '/components/radio-buttons',
         icon: {
           type: 'class',
           value: 'mdi mdi-radiobox-marked',
@@ -167,6 +220,7 @@ const menu: MenuItem[] = [
       {
         id: 'range-sliders',
         title: 'Range Sliders',
+        route: '/components/range-sliders',
         icon: {
           type: 'class',
           value: 'mdi mdi-tune-vertical',
@@ -175,6 +229,7 @@ const menu: MenuItem[] = [
       {
         id: 'selects',
         title: 'Selects',
+        route: '/components/selects',
         icon: {
           type: 'class',
           value: 'mdi mdi-form-dropdown',
@@ -183,6 +238,7 @@ const menu: MenuItem[] = [
       {
         id: 'switches',
         title: 'Switches',
+        route: '/components/switches',
         icon: {
           type: 'class',
           value: 'mdi mdi-toggle-switch',
@@ -191,6 +247,7 @@ const menu: MenuItem[] = [
       {
         id: 'slider',
         title: 'Slider',
+        route: '/components/slider',
         icon: {
           type: 'class',
           value: 'mdi mdi-view-carousel',
@@ -201,12 +258,38 @@ const menu: MenuItem[] = [
   {
     id: 'text-typography',
     title: 'Text and typography',
+    route: '/text-typography',
     icon: {
       type: 'image',
       value: calendarIcon,
     },
   },
 ]
+
+const routeToGroup = new Map<string, string>()
+menu.forEach((item) => {
+  if (item.children?.length) {
+    if (item.route) {
+      routeToGroup.set(item.route, item.id)
+    }
+    item.children.forEach((child) => {
+      routeToGroup.set(child.route, item.id)
+    })
+  }
+})
+
+const syncOpenGroupWithRoute = (path: string) => {
+  const parentId = routeToGroup.get(path)
+  openGroups.value = parentId ? new Set([parentId]) : new Set()
+}
+
+watch(
+  () => activeRoute.value,
+  (path) => {
+    syncOpenGroupWithRoute(path)
+  },
+  { immediate: true }
+)
 
 // Submenu open/close animation hooks (auto-height)
 const onBeforeEnter = (el: Element) => {
@@ -301,12 +384,15 @@ const onAfterLeave = (el: Element) => {
             >
               <template #activator="{ props: tooltipProps }">
                 <button
+                  v-if="item.children"
                   class="nav-link"
+                  :class="{ active: isMenuItemActive(item) }"
                   v-bind="tooltipProps"
                   :title="item.title"
                   :aria-label="item.title"
-                  :aria-expanded="item.children ? openGroups.has(item.id) : undefined"
-                  @click="item.children ? toggleGroup(item.id) : undefined"
+                  :aria-expanded="openGroups.has(item.id)"
+                  type="button"
+                  @click="handleGroupClick(item)"
                 >
                   <span class="icon-wrap" aria-hidden="true">
                     <img
@@ -321,11 +407,35 @@ const onAfterLeave = (el: Element) => {
                     ></i>
                   </span>
                   <span class="label" :title="item.title">{{ item.title }}</span>
-                  <span v-if="item.children" class="caret" :class="{ open: openGroups.has(item.id) }" aria-hidden="true">
+                  <span class="caret" :class="{ open: openGroups.has(item.id) }" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
                       <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                   </span>
+                </button>
+                <button
+                  v-else
+                  class="nav-link"
+                  :class="{ active: isMenuItemActive(item) }"
+                  v-bind="tooltipProps"
+                  :title="item.title"
+                  :aria-label="item.title"
+                  type="button"
+                  @click="handleItemClick(item)"
+                >
+                  <span class="icon-wrap" aria-hidden="true">
+                    <img
+                      v-if="item.icon?.type === 'image'"
+                      :src="item.icon.value"
+                      class="icon icon--image"
+                      alt=""
+                    />
+                    <i
+                      v-else-if="item.icon?.type === 'class'"
+                      :class="['icon', 'icon--font', item.icon.value]"
+                    ></i>
+                  </span>
+                  <span class="label" :title="item.title">{{ item.title }}</span>
                 </button>
               </template>
             </v-tooltip>
@@ -347,12 +457,14 @@ const onAfterLeave = (el: Element) => {
                     :disabled="!isCollapsed"
                   >
                     <template #activator="{ props: submenuTooltipProps }">
-                      <a
-                        href="#"
+                      <button
+                        type="button"
                         class="submenu-link"
+                        :class="{ active: isChildActive(child) }"
                         v-bind="submenuTooltipProps"
                         :title="child.title"
                         :aria-label="child.title"
+                        @click="handleChildClick(item, child)"
                       >
                         <span class="submenu-icon" aria-hidden="true">
                           <img
@@ -368,7 +480,7 @@ const onAfterLeave = (el: Element) => {
                           <span v-else class="dot"></span>
                         </span>
                         <span class="label" :title="child.title">{{ child.title }}</span>
-                      </a>
+                      </button>
                     </template>
                   </v-tooltip>
                 </li>
