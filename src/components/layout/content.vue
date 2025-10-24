@@ -5,6 +5,11 @@ import Breadcrumb from './breadcrumb.vue'
 <template>
   <div class="dp-content-area">
 <Breadcrumb />
+<div class="content-section">
+<v-card class="dp-card">
+  sdsfds
+</v-card>
+</div>
     
   </div>
 </template>
