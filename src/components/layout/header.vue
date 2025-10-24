@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from 'vue'
+import iconEn from '../../assets/images/header/en.svg'
+import iconAr from '../../assets/images/header/ar.svg'
 
 
 const menuItems = ref([
@@ -11,6 +13,7 @@ const menuItems = ref([
 
 
 const currentTime = ref('')
+const pageDirection = ref<'rtl' | 'ltr'>('rtl')
 
 const updateTime = () => {
   const now = new Date()
@@ -21,8 +24,30 @@ const updateTime = () => {
   currentTime.value = formattedTime
 }
 
+const applyDirection = (dir: 'rtl' | 'ltr') => {
+  if (typeof document === 'undefined') {
+    return
+  }
+
+  const body = document.body
+  const root = document.documentElement
+
+  body.setAttribute('dir', dir)
+  root.setAttribute('dir', dir)
+  body.style.direction = dir
+  root.style.direction = dir
+}
+
+const togglePageDirection = () => {
+  pageDirection.value = pageDirection.value === 'rtl' ? 'ltr' : 'rtl'
+  applyDirection(pageDirection.value)
+}
+
+const languageIcon = computed(() => (pageDirection.value === 'rtl' ? iconEn : iconAr))
+
 let timer: ReturnType<typeof setInterval>
 onMounted(() => {
+  applyDirection(pageDirection.value)
   updateTime()
   timer = setInterval(updateTime, 1000)
 })
@@ -88,8 +113,8 @@ onUnmounted(() => clearInterval(timer))
 <div class="header-menu flex justify-center items-center" v-ripple>
   <img class="" src="../../assets/images/header/calendar.svg"  />
 </div>
-<div class="header-menu flex justify-center items-center" v-ripple>
-  <img class="" src="../../assets/images/header/language.svg"  />
+<div class="header-menu flex justify-center items-center" v-ripple id="launguage-switcher" @click="togglePageDirection">
+  <img class="" :src="languageIcon" alt="Language switcher"  />
 </div>
 
 
