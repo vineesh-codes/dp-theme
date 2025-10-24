@@ -1,11 +1,23 @@
- <script setup lang="ts">
+<script setup lang="ts">
 import { ref } from 'vue'
+import calendarIcon from '../../assets/images/header/calendar.svg'
 
 type MenuItem = {
   id: string
   title: string
-  icon?: string
-  children?: Array<{ id: string; title: string }>
+  icon?: MenuIcon
+  children?: MenuChild[]
+}
+
+type MenuIcon = {
+  type: 'class' | 'image'
+  value: string
+}
+
+type MenuChild = {
+  id: string
+  title: string
+  icon?: MenuIcon
 }
 
 const isCollapsed = ref(false)
@@ -26,36 +38,132 @@ const menu: MenuItem[] = [
   {
     id: 'dashboard',
     title: 'Dashboard',
-    icon: '../../assets/images/header/maximize-02.svg',
+    icon: {
+      type: 'class',
+      value: 'mdi mdi-monitor-dashboard',
+    },
   },
   {
-    id: 'services',
-    title: 'Services',
-    icon: '../../assets/images/header/help-circle.svg',
+    id: 'components',
+    title: 'Components',
+    icon: {
+      type: 'class',
+      value: 'mdi mdi-puzzle',
+    },
     children: [
-      { id: 'services-overview', title: 'Overview' },
-      { id: 'services-reports', title: 'Reports' },
+      {
+        id: 'buttons',
+        title: 'Buttons',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-gesture-tap-button',
+        },
+      },
+      {
+        id: 'inputs',
+        title: 'Inputs',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-form-textbox',
+        },
+      },
+      {
+        id: 'tabs',
+        title: 'Tabs',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-tab',
+        },
+      },
+      {
+        id: 'tables',
+        title: 'Tables',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-table',
+        },
+      },
+      {
+        id: 'dialogs',
+        title: 'Dialogs',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-message-draw',
+        },
+      },
+      {
+        id: 'expansion',
+        title: 'Expansion panels',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-unfold-more-horizontal',
+        },
+      },
+      {
+        id: 'breadcrumbs',
+        title: 'Breadcrumbs',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-dots-horizontal-circle',
+        },
+      },
+      {
+        id: 'checkboxes',
+        title: 'Checkboxes',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-checkbox-marked-outline',
+        },
+      },
+      {
+        id: 'radio-buttons',
+        title: 'Radio buttons',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-radiobox-marked',
+        },
+      },
+      {
+        id: 'range-sliders',
+        title: 'Range Sliders',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-tune-vertical',
+        },
+      },
+      {
+        id: 'selects',
+        title: 'Selects',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-form-dropdown',
+        },
+      },
+      {
+        id: 'switches',
+        title: 'Switches',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-toggle-switch',
+        },
+      },
+      {
+        id: 'slider',
+        title: 'Slider',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-view-carousel',
+        },
+      },
     ],
   },
   {
-    id: 'communication',
-    title: 'Communication',
-    icon: '../../assets/images/header/language.svg',
-    children: [
-      { id: 'communication-inbox', title: 'Inbox' },
-      { id: 'communication-outbox', title: 'Outbox' },
-      { id: 'communication-settings', title: 'Settings' },
-    ],
-  },
-  {
-    id: 'calendar',
-    title: 'Calendar',
-    icon: '../../assets/images/header/calendar.svg',
-  },
-  {
-    id: 'contacts',
-    title: 'Contacts',
-    icon: '../../assets/images/header/Vector.svg',
+    id: 'text-typography',
+    title: 'Text and typography',
+    icon: {
+      type: 'image',
+      value: calendarIcon,
+    },
   },
 ]
 
@@ -118,9 +226,11 @@ const onAfterLeave = (el: Element) => {
     <div class="sidebar-inner">
       <!-- Logos Row -->
        <div class="sidebar-header ">
-      <div class="sidebar-logos">
-      <h1 class="application-name">Theme Application</h1>
-      </div>
+      <Transition name="app-name">
+        <div v-if="!isCollapsed" key="sidebar-logos" class="sidebar-logos">
+          <h1 class="application-name">منصة التفتيش الرقمية</h1>
+        </div>
+      </Transition>
 
       <!-- Toggle button -->
       <button class="toggle-btn" type="button" @click="toggleCollapse">
@@ -149,7 +259,16 @@ const onAfterLeave = (el: Element) => {
               @click="item.children ? toggleGroup(item.id) : undefined"
             >
               <span class="icon-wrap" aria-hidden="true">
-                <img v-if="item.icon" :src="item.icon" class="icon" alt="" />
+                <img
+                  v-if="item.icon?.type === 'image'"
+                  :src="item.icon.value"
+                  class="icon icon--image"
+                  alt=""
+                />
+                <i
+                  v-else-if="item.icon?.type === 'class'"
+                  :class="['icon', 'icon--font', item.icon.value]"
+                ></i>
               </span>
               <span class="label" :title="item.title">{{ item.title }}</span>
               <span v-if="item.children" class="caret" :class="{ open: openGroups.has(item.id) }" aria-hidden="true">
@@ -174,7 +293,19 @@ const onAfterLeave = (el: Element) => {
               <ul v-if="item.children && openGroups.has(item.id)" class="submenu">
                 <li v-for="child in item.children" :key="child.id" class="submenu-item">
                   <a href="#" class="submenu-link">
-                    <span class="dot" aria-hidden="true"></span>
+                    <span class="submenu-icon" aria-hidden="true">
+                      <img
+                        v-if="child.icon?.type === 'image'"
+                        :src="child.icon.value"
+                        class="icon icon--image"
+                        alt=""
+                      />
+                      <i
+                        v-else-if="child.icon?.type === 'class'"
+                        :class="['icon', 'icon--font', child.icon.value]"
+                      ></i>
+                      <span v-else class="dot"></span>
+                    </span>
                     <span class="label" :title="child.title">{{ child.title }}</span>
                   </a>
                 </li>

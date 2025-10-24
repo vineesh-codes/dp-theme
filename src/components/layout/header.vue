@@ -3,6 +3,8 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import iconEn from '../../assets/images/header/en.svg'
 import iconAr from '../../assets/images/header/ar.svg'
 
+const DIRECTION_STORAGE_KEY = 'pageDirection'
+
 
 const menuItems = ref([
   { title: 'Dashboard' },
@@ -36,6 +38,21 @@ const applyDirection = (dir: 'rtl' | 'ltr') => {
   root.setAttribute('dir', dir)
   body.style.direction = dir
   root.style.direction = dir
+
+  if (typeof window !== 'undefined') {
+    window.localStorage.setItem(DIRECTION_STORAGE_KEY, dir)
+  }
+}
+
+const restoreDirectionFromStorage = () => {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  const saved = window.localStorage.getItem(DIRECTION_STORAGE_KEY)
+  if (saved === 'rtl' || saved === 'ltr') {
+    pageDirection.value = saved
+  }
 }
 
 const togglePageDirection = () => {
@@ -47,11 +64,14 @@ const languageIcon = computed(() => (pageDirection.value === 'rtl' ? iconEn : ic
 
 let timer: ReturnType<typeof setInterval>
 onMounted(() => {
+  restoreDirectionFromStorage()
   applyDirection(pageDirection.value)
   updateTime()
   timer = setInterval(updateTime, 1000)
 })
-onUnmounted(() => clearInterval(timer))
+onUnmounted(() => {
+  clearInterval(timer)
+})
 
 
 </script>

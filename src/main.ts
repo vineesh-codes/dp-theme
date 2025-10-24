@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import './assets/styles/main.scss'
 import './assets/styles/tailwind.css'
+import '@mdi/font/css/materialdesignicons.css'
 import App from './App.vue'
 
 // Vuetify setup
