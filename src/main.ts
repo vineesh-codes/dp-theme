@@ -12,9 +12,11 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 // Vuetify Labs components (register globally)
 import { VDateInput } from 'vuetify/labs/VDateInput'
+import { VNumberInput } from 'vuetify/labs/VNumberInput'
+import { VTimePicker } from 'vuetify/labs/VTimePicker'
 
 const vuetify = createVuetify({
-  components: { ...components, VDateInput },
+  components: { ...components, VDateInput, VNumberInput, VTimePicker },
   directives,
   
 })

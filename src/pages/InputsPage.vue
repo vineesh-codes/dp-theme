@@ -16,7 +16,7 @@ const items = [
 ]
 const selected = ref<Array<typeof items[number]>>(
   ['Apple', 'Kiwi', 'Grapes']
-    .map(v => items.find(item => item.name === v))
+    .map(v => items.find(({ name }) => name === v))
     .filter((v): v is typeof items[number] => !!v)
 )
 
@@ -60,12 +60,13 @@ const selected = ref<Array<typeof items[number]>>(
 
 
     <v-col cols="4">
-      <v-text-field :model-value="time" label="Picker in menu" prepend-icon=""
-        prepend-inner-icon="mdi-clock-time-four-outline" readonly variant="outlined">
-        <v-menu v-model="showMenu" :close-on-content-click="false" activator="parent" min-width="0">
-          <v-time-picker v-model="time"></v-time-picker>
-        </v-menu>
-      </v-text-field>
+      <v-menu v-model="showMenu" :close-on-content-click="false" activator="parent" min-width="0">
+        <template #activator="{ props }">
+          <v-text-field v-model="time" label="Picker in menu" prepend-icon=""
+            prepend-inner-icon="mdi-clock-time-four-outline" readonly variant="outlined" v-bind="props" />
+        </template>
+        <v-time-picker v-model="time"></v-time-picker>
+      </v-menu>
     </v-col>
     <v-col cols="4">
       <v-date-input label="Select a date" prepend-icon="" prepend-inner-icon="$calendar"
