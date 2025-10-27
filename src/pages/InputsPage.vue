@@ -47,7 +47,7 @@ const selected = ref<Array<typeof items[number]>>(
     <v-col cols="4">
       <v-combobox v-model="selected" variant="outlined" :items="items" item-title="name" item-value="name"
         label="Combobox" chips closable-chips multiple>
-        <template v-slot:chip="{ props, item }">
+        <template v-slot:chip="{ props }">
           <v-chip v-bind="props" label>
            
             <template v-slot:close>
