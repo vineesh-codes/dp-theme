@@ -26,6 +26,8 @@ type MenuChild = {
 const isCollapsed = ref(false)
 const openGroups = ref<Set<string>>(new Set())
 const pageDirection = ref<'rtl' | 'ltr'>('rtl')
+const userOverride = ref(false)
+const breakpoint = 1920
 const { activeRoute, setActiveRoute } = useNavigation()
 let directionObserver: MutationObserver | null = null
 
@@ -55,6 +57,17 @@ onMounted(() => {
   }
   if (typeof window !== 'undefined') {
     window.addEventListener('storage', updateDirection)
+    // Set initial collapsed state and react to resizes unless user toggles
+    isCollapsed.value = window.innerWidth < breakpoint
+    const onResize = () => {
+      if (!userOverride.value) {
+        isCollapsed.value = window.innerWidth < breakpoint
+      }
+    }
+    // store handler on window so we can remove it later without an extra ref
+    // @ts-ignore
+    window.__dpSidebarResize = onResize
+    window.addEventListener('resize', onResize)
   }
 })
 
@@ -63,12 +76,20 @@ onBeforeUnmount(() => {
   directionObserver = null
   if (typeof window !== 'undefined') {
     window.removeEventListener('storage', updateDirection)
+    // @ts-ignore
+    if (window.__dpSidebarResize) {
+      // @ts-ignore
+      window.removeEventListener('resize', window.__dpSidebarResize)
+      // @ts-ignore
+      delete window.__dpSidebarResize
+    }
   }
 })
 
 const tooltipLocation = computed(() => (pageDirection.value === 'rtl' ? 'left' : 'right'))
 
 const toggleCollapse = () => {
+  userOverride.value = true
   isCollapsed.value = !isCollapsed.value
 }
 
@@ -467,7 +488,7 @@ const onAfterLeave = (el: Element) => {
                         @click="handleChildClick(item, child)"
                       >
                         <span class="submenu-icon" aria-hidden="true">
-                          <img
+                          <img 
                             v-if="child.icon?.type === 'image'"
                             :src="child.icon.value"
                             class="icon icon--image"
@@ -492,7 +513,3 @@ const onAfterLeave = (el: Element) => {
     </div>
   </aside>
 </template>
-
-<style scoped>
-
-</style>

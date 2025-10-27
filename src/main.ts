@@ -10,8 +10,14 @@ import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
+// Vuetify Labs components (register globally)
+import { VDateInput } from 'vuetify/labs/VDateInput'
 
-const vuetify = createVuetify({ components, directives })
+const vuetify = createVuetify({
+  components: { ...components, VDateInput },
+  directives,
+  
+})
 
 createApp(App)
   .use(vuetify)

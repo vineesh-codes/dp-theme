@@ -55,6 +55,13 @@ const applyDirection = (dir: 'rtl' | 'ltr') => {
 
   if (typeof window !== 'undefined') {
     window.localStorage.setItem(DIRECTION_STORAGE_KEY, dir)
+    try {
+      // Notify app parts that care about direction changes
+      const evt = new CustomEvent('direction-changed', { detail: dir })
+      window.dispatchEvent(evt)
+    } catch (e) {
+      // no-op
+    }
   }
 }
 
