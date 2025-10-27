@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+
 import PlaceholderPage from './PlaceholderPage.vue'
 
-// Active tab value must match v-tab value attributes
-const tab = ref<'tab-1' | 'tab-2' | 'tab-3' | 'tab-4' | 'tab-5' | 'tab-6' | 'tab-7' | 'tab-8' | 'tab-9' | 'tab-10' | 'tab-11' | 'tab-12'>('tab-1')
 
-// Sample content for each tab
-const text = ref('This is example tab content. Replace as needed.dsfdsfsdfsdf')
 </script>
 
 <template>
@@ -15,32 +11,5 @@ const text = ref('This is example tab content. Replace as needed.dsfdsfsdfsdf')
     description="Examples of tabbed navigation and best practices."
   />
 
-  <v-card>
-    <v-tabs
-      bg-color="deep-purple-darken-4"
-      center-active
-    >
-      <v-tab>One</v-tab>
-      <v-tab>Two</v-tab>
-      <v-tab>Three</v-tab>
-      <v-tab>Four</v-tab>
-      <v-tab>Five</v-tab>
-      <v-tab>Six</v-tab>
-      <v-tab>Seven</v-tab>
-      <v-tab>Eight</v-tab>
-      <v-tab>Nine</v-tab>
-      <v-tab>Ten</v-tab>
-      <v-tab>Eleven</v-tab>
-      <v-tab>Twelve</v-tab>
-      <v-tab>Thirteen</v-tab>
-      <v-tab>Fourteen</v-tab>
-      <v-tab>Fifteen</v-tab>
-      <v-tab>Sixteen</v-tab>
-      <v-tab>Seventeen</v-tab>
-      <v-tab>Eighteen</v-tab>
-      <v-tab>Nineteen</v-tab>
-      <v-tab>Twenty</v-tab>
-    </v-tabs>
-  </v-card>
-  
+
 </template>
