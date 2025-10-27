@@ -7,4 +7,7 @@ import PlaceholderPage from './PlaceholderPage.vue'
     title="Switches"
     description="Toggle switches for binary options."
   />
+
+<v-switch label="Switch" inset ></v-switch>
+
 </template>

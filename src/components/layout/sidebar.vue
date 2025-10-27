@@ -211,15 +211,7 @@ const menu: MenuItem[] = [
           value: 'mdi mdi-unfold-more-horizontal',
         },
       },
-      {
-        id: 'breadcrumbs',
-        title: 'Breadcrumbs',
-        route: '/components/breadcrumbs',
-        icon: {
-          type: 'class',
-          value: 'mdi mdi-dots-horizontal-circle',
-        },
-      },
+  
       {
         id: 'checkboxes',
         title: 'Checkboxes',
@@ -247,15 +239,7 @@ const menu: MenuItem[] = [
           value: 'mdi mdi-tune-vertical',
         },
       },
-      {
-        id: 'selects',
-        title: 'Selects',
-        route: '/components/selects',
-        icon: {
-          type: 'class',
-          value: 'mdi mdi-form-dropdown',
-        },
-      },
+   
       {
         id: 'switches',
         title: 'Switches',

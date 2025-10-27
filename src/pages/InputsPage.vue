@@ -34,8 +34,7 @@ const selected = ref<Array<typeof items[number]>>(
         variant="outlined"></v-select>
     </v-col>
     <v-col cols="4">
-      <v-number-input :reverse="false" controlVariant="stacked" label="Input Field" :hideInput="false" :inset="false"
-        variant="outlined"></v-number-input>
+      <v-text-field type="number" label="Input Field" variant="outlined" />
     </v-col>
 
 
