@@ -113,7 +113,7 @@ const toggleFullscreen = async () => {
   try {
     if (!getFullscreenElement()) {
       if (root.requestFullscreen) {
-        await root.requestFullscreen()
+        await root.requestFullscreen() 
       } else if (root.webkitRequestFullscreen) {
         await root.webkitRequestFullscreen()
       } else if (root.mozRequestFullScreen) {

@@ -9,9 +9,9 @@ const { activeComponent } = useNavigation()
   <div class="dp-content-area">
     <Breadcrumb />
     <div class="content-section">
-      <v-card class="dp-card">
+     
         <component :is="activeComponent" />
-      </v-card>
+      
     </div>
   </div>
 </template>

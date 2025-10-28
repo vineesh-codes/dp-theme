@@ -23,28 +23,29 @@ const selected = ref<Array<typeof items[number]>>(
 </script>
 
 <template>
+  <v-card class="dp-card">
   <PlaceholderPage title="Inputs" description="Form input patterns including validation states and formatting." />
 
   <v-row class="mt-10">
     <v-col cols="4">
-      <v-text-field label="Label" variant="outlined" />
+      <v-text-field label="Label" variant="outlined" class="dp-input"/>
     </v-col>
     <v-col cols="4">
       <v-select label="Select" :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming']"
-        variant="outlined"></v-select>
+        variant="outlined" class="dp-input"></v-select>
     </v-col>
     <v-col cols="4">
-      <v-text-field type="number" label="Input Field" variant="outlined" />
+      <v-text-field type="number" label="Input Field" variant="outlined" class="dp-input" />
     </v-col>
 
 
     <v-col cols="4">
-      <v-autocomplete chips label="Autocomplete"
+      <v-autocomplete chips label="Autocomplete" class="dp-input"
         :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming']" multiple
         variant="outlined"></v-autocomplete>
     </v-col>
     <v-col cols="4">
-      <v-combobox v-model="selected" variant="outlined" :items="items" item-title="name" item-value="name"
+      <v-combobox v-model="selected" variant="outlined" :items="items" item-title="name" item-value="name" class="dp-input"
         label="Combobox" chips closable-chips multiple>
         <template v-slot:chip="{ props }">
           <v-chip v-bind="props" label>
@@ -61,28 +62,29 @@ const selected = ref<Array<typeof items[number]>>(
     <v-col cols="4">
       <v-menu v-model="showMenu" :close-on-content-click="false" activator="parent" min-width="0">
         <template #activator="{ props }">
-          <v-text-field v-model="time" label="Picker in menu" prepend-icon=""
+          <v-text-field v-model="time" label="Picker in menu" prepend-icon="" class="dp-input"
             prepend-inner-icon="mdi-clock-time-four-outline" readonly variant="outlined" v-bind="props" />
         </template>
         <v-time-picker v-model="time"></v-time-picker>
       </v-menu>
     </v-col>
     <v-col cols="4">
-      <v-date-input label="Select a date" prepend-icon="" prepend-inner-icon="$calendar"
+      <v-date-input label="Select a date" prepend-icon="" prepend-inner-icon="$calendar" class="dp-input"
         variant="outlined"></v-date-input>
     </v-col>
 
     <v-col cols="4">
-      <v-file-input label="File input" variant="outlined" prepend-icon=""
+      <v-file-input label="File input" variant="outlined" prepend-icon="" class="dp-input"
         prepend-inner-icon="mdi-paperclip"></v-file-input>
 
     </v-col>
 
 
     <v-col cols="12">
-      <v-textarea label="Label" variant="outlined"></v-textarea>
+      <v-textarea label="Label" variant="outlined" class="dp-input"></v-textarea>
 
     </v-col>
   </v-row>
+  </v-card>
 
 </template>
