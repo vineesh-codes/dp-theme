@@ -135,7 +135,35 @@ const toggleFullscreen = async () => {
   }
 }
 
-// Calendar dropdown uses Vuetify v-menu; no extra state needed
+// Inline expandable areas (multiple) with mutual exclusivity
+const isHeaderExpandOpen = ref(false)
+const isHelpExpandOpen = ref(false)
+const isNotificationsExpandOpen = ref(false)
+
+const closeHeaderExpand = () => { isHeaderExpandOpen.value = false }
+const closeHelpExpand = () => { isHelpExpandOpen.value = false }
+const closeNotificationsExpand = () => { isNotificationsExpandOpen.value = false }
+const closeAllExpands = () => {
+  isHeaderExpandOpen.value = false
+  isHelpExpandOpen.value = false
+  isNotificationsExpandOpen.value = false
+}
+
+const toggleHeaderExpand = () => {
+  const willOpen = !isHeaderExpandOpen.value
+  closeAllExpands()
+  isHeaderExpandOpen.value = willOpen
+}
+const toggleHelpExpand = () => {
+  const willOpen = !isHelpExpandOpen.value
+  closeAllExpands()
+  isHelpExpandOpen.value = willOpen
+}
+const toggleNotificationsExpand = () => {
+  const willOpen = !isNotificationsExpandOpen.value
+  closeAllExpands()
+  isNotificationsExpandOpen.value = willOpen
+}
 
 onMounted(() => {
   restoreDirectionFromStorage()
@@ -213,26 +241,54 @@ onUnmounted(() => {
 >
   <img class="" src="../../assets/images/header/maximize-02.svg"  />
 </div>
-<div class="header-menu flex justify-center items-center" v-ripple>
-  <img class="" src="../../assets/images/header/help-circle.svg"  />
-</div>
-<div class="header-menu flex justify-center items-center" v-ripple>
-  <img class="" src="../../assets/images/header/Vector.svg"  />
-</div>
-<v-menu location="bottom start" transition="slide-y-transition" :close-on-content-click="false">
-  <template #activator="{ props: menuProps }">
-    <div class="header-menu flex justify-center items-center" v-ripple v-bind="menuProps">
-      <img class="" src="../../assets/images/header/calendar.svg"  />
+<div class="header-expand-wrap">
+  <div class="header-menu flex justify-center items-center" v-ripple @click="toggleHelpExpand">
+    <img class="" src="../../assets/images/header/help-circle.svg"  />
+  </div>
+  <div class="header-inline-expand" :class="{ open: isHelpExpandOpen }">
+    <div class="expand-inner">
+      <div class="expand-header">
+        <div class="expand-title">Help</div>
+        <v-btn class="expand-close" size="small" variant="text" density="comfortable" icon @click="closeHelpExpand">
+          <v-icon size="18">mdi-close</v-icon>
+        </v-btn>
+      </div>
+      <div class="expand-content text-sm">FAQs, support links, and tips.</div>
     </div>
-  </template>
-  <v-card class="header-dropdown-card" elevation="10" min-width="260">
-    <v-card-text>
-      <div class="dropdown-title">Schedule</div>
-      <div class="dropdown-content text-sm">Quick filters or a mini calendar can live here.</div>
-    </v-card-text>
-  </v-card>
-  
-</v-menu>
+  </div>
+</div>
+<div class="header-expand-wrap">
+  <div class="header-menu flex justify-center items-center" v-ripple @click="toggleNotificationsExpand">
+    <img class="" src="../../assets/images/header/Vector.svg"  />
+  </div>
+  <div class="header-inline-expand" :class="{ open: isNotificationsExpandOpen }">
+    <div class="expand-inner">
+      <div class="expand-header">
+        <div class="expand-title">Notifications</div>
+        <v-btn class="expand-close" size="small" variant="text" density="comfortable" icon @click="closeNotificationsExpand">
+          <v-icon size="18">mdi-close</v-icon>
+        </v-btn>
+      </div>
+      <div class="expand-content text-sm">Recent alerts will appear here.</div>
+    </div>
+  </div>
+</div>
+<div class="header-expand-wrap">
+  <div class="header-menu flex justify-center items-center" v-ripple @click="toggleHeaderExpand">
+    <img class="" src="../../assets/images/header/calendar.svg"  />
+  </div>
+  <div class="header-inline-expand" :class="{ open: isHeaderExpandOpen }">
+    <div class="expand-inner">
+      <div class="expand-header">
+        <div class="expand-title">Schedule</div>
+        <v-btn class="expand-close" size="small" variant="text" density="comfortable" icon @click="closeHeaderExpand">
+          <v-icon size="18">mdi-close</v-icon>
+        </v-btn>
+      </div>
+      <div class="expand-content text-sm">Place shortcuts, filters, or a mini calendar.</div>
+    </div>
+  </div>
+</div>
 <div class="header-menu flex justify-center items-center" v-ripple id="launguage-switcher" @click="togglePageDirection">
   <img class="" :src="languageIcon" alt="Language switcher"  />
 </div>
