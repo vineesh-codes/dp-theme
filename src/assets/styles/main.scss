@@ -6,3 +6,12 @@
 @use './fonts' as *;
 @use './responsive' as *; 
 @use './variables' as *;
+
+/* Global font scale controlled by fontSizePlugin */
+:root { --font-scale: 1; }
+html { font-size: calc(16px * var(--font-scale, 1)); }
+/* Fallback to scale px-based UIs as well */
+body { zoom: var(--font-scale, 1); }
+@supports not (zoom: 1) {
+  body { transform: scale(var(--font-scale, 1)); transform-origin: top left; }
+}

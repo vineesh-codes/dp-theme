@@ -12,6 +12,7 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 // Vuetify Labs components (register globally)
 import { VDateInput } from 'vuetify/labs/VDateInput'
+import fontSizePlugin from './plugins/fontSize'
 
 const vuetify = createVuetify({
   components: { ...components, VDateInput },
@@ -21,4 +22,5 @@ const vuetify = createVuetify({
 
 createApp(App)
   .use(vuetify)
+  .use(fontSizePlugin)
   .mount('#app')

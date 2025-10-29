@@ -46,6 +46,8 @@
             display: flex;
             align-items: center;
             gap: 16px;
+            position: relative;
+            z-index: 10; // default below expand panel
 
             .checkin-status {
                 display: flex;
@@ -99,6 +101,7 @@
             /* clip ripple */
             color: #fff;
             /* Vuetify ripple uses currentColor */
+            z-index: 10; // default below expand panel
 
         }
 
@@ -111,6 +114,10 @@
         align-items: center;
         gap: 16px;
         position: relative; // anchor for absolute expand panel
+        
+        // Only elevate the trigger for the active wrap
+        &.active > .header-menu { z-index: 70; }
+        &.active > .header-checkin-status { z-index: 70; }
     }
 
     .header-inline-expand {
