@@ -135,6 +135,8 @@ const toggleFullscreen = async () => {
   }
 }
 
+// Calendar dropdown uses Vuetify v-menu; no extra state needed
+
 onMounted(() => {
   restoreDirectionFromStorage()
   applyDirection(pageDirection.value)
@@ -217,9 +219,20 @@ onUnmounted(() => {
 <div class="header-menu flex justify-center items-center" v-ripple>
   <img class="" src="../../assets/images/header/Vector.svg"  />
 </div>
-<div class="header-menu flex justify-center items-center" v-ripple>
-  <img class="" src="../../assets/images/header/calendar.svg"  />
-</div>
+<v-menu location="bottom start" transition="slide-y-transition" :close-on-content-click="false">
+  <template #activator="{ props: menuProps }">
+    <div class="header-menu flex justify-center items-center" v-ripple v-bind="menuProps">
+      <img class="" src="../../assets/images/header/calendar.svg"  />
+    </div>
+  </template>
+  <v-card class="header-dropdown-card" elevation="10" min-width="260">
+    <v-card-text>
+      <div class="dropdown-title">Schedule</div>
+      <div class="dropdown-content text-sm">Quick filters or a mini calendar can live here.</div>
+    </v-card-text>
+  </v-card>
+  
+</v-menu>
 <div class="header-menu flex justify-center items-center" v-ripple id="launguage-switcher" @click="togglePageDirection">
   <img class="" :src="languageIcon" alt="Language switcher"  />
 </div>
@@ -232,6 +245,8 @@ onUnmounted(() => {
 
    
   </header>
+
+  
   </div>
 </template>
 
