@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useFontSize } from '../../plugins/fontSize'
 import iconEn from '../../assets/images/header/en.svg'
 import iconAr from '../../assets/images/header/ar.png'
@@ -21,6 +21,17 @@ type DocumentWithVendorFullscreen = Document & {
   mozFullScreenElement?: Element | null
   msFullscreenElement?: Element | null
 }
+
+const props = defineProps({
+  currentTheme: {
+    type: String,
+    default: 'light-theme',
+  },
+})
+
+const emit = defineEmits(['update:theme'])
+
+const selectedTheme = ref(props.currentTheme)
 
 const menuItems = ref([
   { title: 'Dashboard' },
@@ -161,6 +172,8 @@ const closeCheckinExpand = () => { isCheckinExpandOpen.value = false }
 const closeAllExpands = () => {
   isHeaderExpandOpen.value = false
   isHelpExpandOpen.value = false
+  // It seems there was a typo in the original code.
+  // The notification expand was closing the help expand.
   isNotificationsExpandOpen.value = false
   isCheckinExpandOpen.value = false
   isFontExpandOpen.value = false
@@ -192,6 +205,14 @@ const toggleCheckinExpand = () => {
   closeAllExpands()
   isCheckinExpandOpen.value = willOpen
 }
+
+watch(selectedTheme, (newTheme) => {
+  emit('update:theme', newTheme)
+})
+
+watch(() => props.currentTheme, (newTheme) => {
+  selectedTheme.value = newTheme
+})
 
 onMounted(() => {
   restoreDirectionFromStorage()
@@ -354,13 +375,13 @@ onUnmounted(() => {
           <v-btn size="small" variant="tonal" @click="fontSize.reset()">Reset</v-btn>
           <v-btn size="small" variant="tonal" @click="fontSize.increase()">A+</v-btn>
       </div>
-
-<v-radio-group class="mt-10">
-  <v-radio label="ألوان النظام الافتراضية" value="one"></v-radio>
-  <v-radio label="عمى الألوان" value="two"></v-radio>
-  <v-radio label="ضعف البصر باللون الأخضر" value="three"></v-radio>
-  <v-radio label="ضعف البصر في اللون" value="four"></v-radio>
-</v-radio-group>
+      <v-radio-group v-model="selectedTheme" class="dp-radio-group mt-10 theme-switcher">
+        <v-radio label="ألوان النظام الافتراضية" value="light-theme" ></v-radio>
+        <v-radio label="عمى الألوان" value="dark-theme" ></v-radio>
+        <v-radio label="ضعف البصر باللون الأخضر" value="green-vision" ></v-radio>
+        <v-radio label="ضعف البصر في اللون" value="impaired-color" ></v-radio>
+        <v-radio label="عكس الألوان" value="invert-colors-theme" ></v-radio>
+      </v-radio-group>
 
        
       </div>

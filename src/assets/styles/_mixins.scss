@@ -96,10 +96,6 @@
   }
 }
 
-
-
-
-
 /*---------------------------Input---------------------------*/
 
 .dp-input {
@@ -175,6 +171,83 @@
       }
     }
 
+  }
+
+}
+
+/*----------------------------Radio Button--------------------------*/
+
+
+.dp-radio-group {
+  .v-selection-control-group {
+    .v-selection-control {
+      color: var(--gray-800);
+
+      &.v-selection-control--dirty {
+        color: var(--green-600);
+      }
+
+      .v-label {
+        color: var(--black);
+        font-size: 12px;
+        font-family: var(--primary-font);
+        font-weight: 700;
+      }
+    }
+
+  }
+
+}
+
+/*---------------------------Switches---------------------------*/
+.dp-switch {
+  .v-input__control {
+    .v-selection-control {
+      .v-selection-control__wrapper {
+        .v-switch__track {
+          background-color: var(--gray-300);
+          border: 2px solid var(--gray-400);
+          height: 32px;
+        }
+
+        .v-selection-control__input {
+          .v-switch__thumb {
+            background-color: var(--gray-400);
+            width: 16px;
+            height: 16px;
+            transform: none;
+          }
+        }
+      }
+
+      &.v-selection-control--dirty {
+        .v-selection-control__wrapper {
+          .v-switch__track {
+            background-color: var(--secondary-green);
+            border-color: var(--secondary-green);
+            opacity: 1;
+          }
+
+          .v-selection-control__input {
+            .v-switch__thumb {
+              background-color: var(--white);
+              width: 24px;
+              height: 24px;
+            }
+          }
+        }
+      }
+
+      .v-label {
+        font-family: var(--primary-font);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--black);
+
+      }
+
+
+    }
   }
 
 }
@@ -367,7 +440,6 @@
 
 }
 
-
 /*----------------------------------------expansion-panel--------------------*/
 
 .dp-expansion-panel {
@@ -390,7 +462,7 @@
         font-weight: 700;
         color: var(--black);
         gap: 8px;
-        width: calc(100% - 45px);   
+        width: calc(100% - 45px);
 
         .sub-txt {
           font-family: var(--secondary-font);
@@ -410,10 +482,10 @@
         border-radius: 12px;
         box-shadow: 0 -1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(16, 24, 40, 0.05);
 
-       i{
-        color: var(--gray-600);
-          
-         }
+        i {
+          color: var(--gray-600);
+
+        }
 
       }
 
@@ -467,26 +539,27 @@
 
 }
 
-
-
 /*-----------------------------------------Result-view--------------------------------*/
 
-.dp-result-view-div{
-display: flex;
-flex-direction: column;
-gap: 4px;
-  .label-txt{
-    font-size:9px;
+.dp-result-view-div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .label-txt {
+    font-size: 9px;
     font-family: var(--primary-font);
     font-weight: 700;
     color: var(--gray-700);
   }
-  .result-txt{
+
+  .result-txt {
     color: var(--gray-900);
     font-family: var(--secondary-font);
     font-size: 15px;
     font-weight: 500;
-    &.name-txt{
+
+    &.name-txt {
       font-family: var(--primary-font);
       font-size: 14px;
       font-weight: 700;
@@ -495,9 +568,6 @@ gap: 4px;
   }
 }
 
-
-
-  
 /*---------------------------Pulsing animation-------------------------------------------*/
 
 

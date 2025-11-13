@@ -1,15 +1,34 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import AppHeader from './header.vue'
 import AppSidebar from './sidebar.vue'
 import ContentArea from './content.vue'
 
+const THEME_STORAGE_KEY = 'app-theme'
+const currentTheme = ref('light-theme')
+
+const applyTheme = (theme: string) => {
+  document.body.classList.remove(currentTheme.value)
+  document.body.classList.add(theme)
+  currentTheme.value = theme
+  localStorage.setItem(THEME_STORAGE_KEY, theme)
+}
+
+const handleThemeChange = (theme: string) => {
+  applyTheme(theme)
+}
+
 onMounted(() => {
-  document.body.classList.add('light-theme')
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
+  if (savedTheme) {
+    applyTheme(savedTheme)
+  } else {
+    applyTheme('light-theme')
+  }
 })
 
 onBeforeUnmount(() => {
-  document.body.classList.remove('light-theme')
+  document.body.classList.remove(currentTheme.value)
 })
 
 // Global RTL/LTR handling so all pages/components follow
@@ -44,7 +63,7 @@ onBeforeUnmount(() => {
 
 <template>
   <v-locale-provider :rtl="isRtl">
-    <AppHeader title="Dubai Police" />
+    <AppHeader title="Dubai Police" :current-theme="currentTheme" @update:theme="handleThemeChange" />
 
     <div class="main-container">
       <AppSidebar />

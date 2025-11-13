@@ -11,12 +11,12 @@ const radios = ref('one')
   />
 
   <v-container fluid>
-    <p>Selected Button: {{ radios }}</p>
-    <v-radio-group v-model="radios">
-      <v-radio label="Option One" value="one"></v-radio>
-      <v-radio label="Option 2 (string)" value="2"></v-radio>
-      <v-radio :value="3" label="Option 3 (integer)"></v-radio>
-    </v-radio-group>
+    
+      <v-radio-group v-model="radios" class="dp-radio-group">
+        <v-radio label="ألوان النظام الافتراضية" value="one"/>
+        <v-radio label="ألوان النظام الافتراضية" value="2"/>
+        <v-radio :value="3" label="ألوان النظام الافتراضية"/>
+      </v-radio-group>
   </v-container>
 
 </template>

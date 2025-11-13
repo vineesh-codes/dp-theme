@@ -8,6 +8,6 @@ import PlaceholderPage from './PlaceholderPage.vue'
     description="Toggle switches for binary options."
   />
 
-<v-switch label="Switch" inset ></v-switch>
+<v-switch label="إخفاء البانر الرئيسي" inset class="dp-switch"></v-switch>
 
 </template>

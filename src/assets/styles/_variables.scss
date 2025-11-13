@@ -1,5 +1,5 @@
-    /* Light Theme */
-    .light-theme {
+    /* Light Theme (applies only when class is on body) */
+    body.light-theme {
       --primary-font:'Bukra';
       --secondary-font:'Dubai';
       --text-color: #333333;
@@ -11,13 +11,13 @@
       --gray-200:#F4F4F4;
       --gray-300:#D8D8D8;
       --gray-350:#B5B6B7;
+      --gray-400:#89898B;
       --gray-600: #6B6C6E;
       --gray-700:#4B4C4D;
       --gray-900:#121212;
       --bg:#FFFAF0; /* page background */
       --core:#E9AC53; /* inner solid circle */
       --halo:#F8DBB0; /* middle halo */
-
       --color-success:#26D07C;
       --secondary-green:#0DA06E;
       --green-100:#E7F6F1;
@@ -26,10 +26,170 @@
 
     }
 
-    /* Dark Theme */
-   .dark-theme {
-      --bg-color: #333333;
-      --text-color: #ffffff;
-      --bg-color:#2b2b2b;
- 
-    }
+/* Dark Theme (applies only when class is on body) */
+body.dark-theme {
+  /* Fonts typically stay the same */
+  --primary-font: 'Bukra';
+  --secondary-font: 'Dubai';
+
+  /* Text and background are inverted */
+  --text-color: #F4F4F4; /* Was dark, now very light gray */
+  --bg: #121212; /* Was light, now very dark */
+
+  /* Primary color is lightened for contrast */
+  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
+
+  /* Overlays are inverted */
+  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
+
+  /* Absolute white/black are kept for reference */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Gray scale is inverted */
+  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
+  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
+  --gray-300: #4B4C4D; /* Was light, now dark-mid */
+  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
+  --gray-400: #89898B; /* Mid-gray, stays the same */
+  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
+  --gray-700: #D8D8D8; /* Was dark, now light */
+  --gray-900: #ECECEC; /* Was darkest, now lightest */
+
+  /* Accents are often bright enough to stay */
+  --core: #E9AC53;
+  --halo: #F8DBB0;
+
+  /* Semantic greens are adjusted for contrast */
+  --color-success: #26D07C; /* Bright, stays */
+  --secondary-green: #0DA06E; /* Bright enough, stays */
+  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
+  --green-700: #0DA06E; /* Was dark, now lighter */
+  --green-600: #26D07C; /* Was mid-dark, now brighter */
+}
+
+/* Green Vision Theme (applies only when class is on body) */
+body.green-vision{
+  /* Fonts typically stay the same */
+  --primary-font: 'Bukra';
+  --secondary-font: 'Dubai';
+
+  /* Text and background are inverted */
+  --text-color: #F4F4F4; /* Was dark, now very light gray */
+  --bg: #121212; /* Was light, now very dark */
+
+  /* Primary color is lightened for contrast */
+  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
+
+  /* Overlays are inverted */
+  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
+
+  /* Absolute white/black are kept for reference */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Gray scale is inverted */
+  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
+  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
+  --gray-300: #4B4C4D; /* Was light, now dark-mid */
+  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
+  --gray-400: #89898B; /* Mid-gray, stays the same */
+  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
+  --gray-700: #D8D8D8; /* Was dark, now light */
+  --gray-900: #ECECEC; /* Was darkest, now lightest */
+
+  /* Accents are often bright enough to stay */
+  --core: #E9AC53;
+  --halo: #F8DBB0;
+
+  /* Semantic greens are adjusted for contrast */
+  --color-success: #26D07C; /* Bright, stays */
+  --secondary-green: #0DA06E; /* Bright enough, stays */
+  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
+  --green-700: #0DA06E; /* Was dark, now lighter */
+  --green-600: #26D07C; /* Was mid-dark, now brighter */
+}
+
+/* Impaired Color Theme (applies only when class is on body) */
+body.impaired-color{
+  /* Fonts typically stay the same */
+  --primary-font: 'Bukra';
+  --secondary-font: 'Dubai';
+
+  /* Text and background are inverted */
+  --text-color: #F4F4F4; /* Was dark, now very light gray */
+  --bg: #121212; /* Was light, now very dark */
+
+  /* Primary color is lightened for contrast */
+  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
+
+  /* Overlays are inverted */
+  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
+
+  /* Absolute white/black are kept for reference */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Gray scale is inverted */
+  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
+  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
+  --gray-300: #4B4C4D; /* Was light, now dark-mid */
+  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
+  --gray-400: #89898B; /* Mid-gray, stays the same */
+  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
+  --gray-700: #D8D8D8; /* Was dark, now light */
+  --gray-900: #ECECEC; /* Was darkest, now lightest */
+
+  /* Accents are often bright enough to stay */
+  --core: #E9AC53;
+  --halo: #F8DBB0;
+
+  /* Semantic greens are adjusted for contrast */
+  --color-success: #26D07C; /* Bright, stays */
+  --secondary-green: #0DA06E; /* Bright enough, stays */
+  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
+  --green-700: #0DA06E; /* Was dark, now lighter */
+  --green-600: #26D07C; /* Was mid-dark, now brighter */
+}
+
+
+/* Inverted Colors Theme (applies only when class is on body) */
+body.invert-colors-theme{
+  --primary-font:'Bukra';
+  --secondary-font:'Dubai';
+  
+  /* text colors flipped */
+  --text-color: #cccccc;            /* invert of #333333 */
+  --primary-color:#fef0ce;          /* invert of #005844 */
+  --black-transparent: rgba(255, 255, 255, 0.30);
+  
+  /* simple black/white flip */
+  --white:#000000;
+  --black:#ffffff;
+
+  /* grayscale inverted */
+  --gray-100:#131313;               /* invert of #ECECEC */
+  --gray-200:#0b0b0b;               /* invert of #F4F4F4 */
+  --gray-300:#272727;               /* invert of #D8D8D8 */
+  --gray-350:#4a4948;               /* invert of #B5B6B7 */
+  --gray-400:#767674;               /* invert of #89898B */
+  --gray-600:#949391;               /* invert of #6B6C6E */
+  --gray-700:#b4b3b2;               /* invert of #4B4C4D */
+  --gray-900:#ededed;               /* invert of #121212 */
+
+  /* bg inverted */
+  --bg:#00050F;                     /* invert of #FFFAF0 */
+
+  /* page circle colors inverted */
+  --core:#1653AC;                   /* invert of #E9AC53 */
+  --halo:#07244F;                   /* invert of #F8DBB0 */
+
+  /* status colors inverted */
+  --color-success:#a08037;          /* invert of #26D07C */
+  --secondary-green:#fef0ce;        /* invert of #0DA06E */
+
+  /* green scale inverted */
+  --green-100:#18090E;              /* invert of #E7F6F1 */
+  --green-700:#FF93BB;              /* invert of #006C44 */
+  --green-600:#FF78AA;              /* invert of #008755 */
+}
