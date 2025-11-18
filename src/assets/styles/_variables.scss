@@ -1,195 +1,228 @@
     /* Light Theme (applies only when class is on body) */
     body.light-theme {
-      --primary-font:'Bukra';
-      --secondary-font:'Dubai';
+      --primary-font: 'Bukra';
+      --secondary-font: 'Dubai';
       --text-color: #333333;
-      --primary-color:#005844;
+      --primary-color: #005844;
       --black-transparent: rgba(0, 0, 0, 0.30);
-      --white:#ffffff;
-      --black:#000000;
-      --gray-100:#ECECEC;
-      --gray-200:#F4F4F4;
-      --gray-300:#D8D8D8;
-      --gray-350:#B5B6B7;
-      --gray-400:#89898B;
+      --white: #ffffff;
+      --black: #000000;
+      --gray-100: #ECECEC;
+      --gray-200: #F4F4F4;
+      --gray-300: #D8D8D8;
+      --gray-350: #B5B6B7;
+      --gray-400: #89898B;
       --gray-600: #6B6C6E;
-      --gray-700:#4B4C4D;
-      --gray-900:#121212;
-      --bg:#FFFAF0; /* page background */
-      --core:#E9AC53; /* inner solid circle */
-      --halo:#F8DBB0; /* middle halo */
-      --color-success:#26D07C;
-      --secondary-green:#0DA06E;
-      --green-100:#E7F6F1;
+      --gray-700: #4B4C4D;
+      --gray-900: #121212;
+      --bg: #FFFAF0;
+      /* page background */
+      --core: #E9AC53;
+      /* inner solid circle */
+      --halo: #F8DBB0;
+      /* middle halo */
+      --color-success: #26D07C;
+      --secondary-green: #0DA06E;
+      --green-100: #E7F6F1;
       --green-700: #006C44;
-      --green-600:#008755;
+      --green-600: #008755;
+      --scroll: #cbcbcb;
+      --scroll-thumb: #acacac;
 
     }
 
-/* Dark Theme (applies only when class is on body) */
-body.dark-theme {
-  /* Fonts typically stay the same */
-  --primary-font: 'Bukra';
-  --secondary-font: 'Dubai';
+    /* Dark Theme (applies only when class is on body) */
+    body.dark-theme {
+      --primary-font: 'Bukra';
+      --secondary-font: 'Dubai';
+      --text-color: #333333;
+      --primary-color: #5c5c5c;
+      --black-transparent: rgba(0, 0, 0, 0.30);
+      --white: #ffffff;
+      --black: #000000;
+      --gray-100: #ECECEC;
+      --gray-200: #F4F4F4;
+      --gray-300: #D8D8D8;
+      --gray-350: #B5B6B7;
+      --gray-400: #89898B;
+      --gray-600: #6B6C6E;
+      --gray-700: #4B4C4D;
+      --gray-900: #121212;
+      --bg: #FFFAF0;
+      /* page background */
+      --core: #E9AC53;
+      /* inner solid circle */
+      --halo: #F8DBB0;
+      /* middle halo */
+      --color-success: #4e4e4e;
+      --secondary-green: #4e4e4e;
+      --green-100: #bdbdbd;
+      --green-700: #4e4e4e;
+      --green-600: #4e4e4e;
+      --scroll: #cbcbcb;
+      --scroll-thumb: #acacac;
+    }
 
-  /* Text and background are inverted */
-  --text-color: #F4F4F4; /* Was dark, now very light gray */
-  --bg: #121212; /* Was light, now very dark */
+    /* Green Vision Theme (applies only when class is on body) */
+    body.green-vision {
+      --primary-font: 'Bukra';
+      --secondary-font: 'Dubai';
+      --text-color: #333333;
+      --primary-color: #000080;
+      --black-transparent: rgba(0, 0, 0, 0.30);
+      --white: #ffffff;
+      --black: #000000;
+      --gray-100: #ECECEC;
+      --gray-200: #F4F4F4;
+      --gray-300: #D8D8D8;
+      --gray-350: #B5B6B7;
+      --gray-400: #89898B;
+      --gray-600: #6B6C6E;
+      --gray-700: #4B4C4D;
+      --gray-900: #121212;
+      --bg: #FFFAF0;
+      /* page background */
+      --core: #E9AC53;
+      /* inner solid circle */
+      --halo: #F8DBB0;
+      /* middle halo */
+      --color-success: #4169E1;
+      --secondary-green: #4169E1;
+      --green-100: #90aaf7;
+      --green-700: #4169E1;
+      --green-600: #4169E1;
+      --scroll: #cbcbcb;
+      --scroll-thumb: #acacac;
 
-  /* Primary color is lightened for contrast */
-  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
-
-  /* Overlays are inverted */
-  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
-
-  /* Absolute white/black are kept for reference */
-  --white: #ffffff;
-  --black: #000000;
-
-  /* Gray scale is inverted */
-  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
-  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
-  --gray-300: #4B4C4D; /* Was light, now dark-mid */
-  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
-  --gray-400: #89898B; /* Mid-gray, stays the same */
-  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
-  --gray-700: #D8D8D8; /* Was dark, now light */
-  --gray-900: #ECECEC; /* Was darkest, now lightest */
-
-  /* Accents are often bright enough to stay */
-  --core: #E9AC53;
-  --halo: #F8DBB0;
-
-  /* Semantic greens are adjusted for contrast */
-  --color-success: #26D07C; /* Bright, stays */
-  --secondary-green: #0DA06E; /* Bright enough, stays */
-  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
-  --green-700: #0DA06E; /* Was dark, now lighter */
-  --green-600: #26D07C; /* Was mid-dark, now brighter */
-}
-
-/* Green Vision Theme (applies only when class is on body) */
-body.green-vision{
-  /* Fonts typically stay the same */
-  --primary-font: 'Bukra';
-  --secondary-font: 'Dubai';
-
-  /* Text and background are inverted */
-  --text-color: #F4F4F4; /* Was dark, now very light gray */
-  --bg: #121212; /* Was light, now very dark */
-
-  /* Primary color is lightened for contrast */
-  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
-
-  /* Overlays are inverted */
-  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
-
-  /* Absolute white/black are kept for reference */
-  --white: #ffffff;
-  --black: #000000;
-
-  /* Gray scale is inverted */
-  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
-  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
-  --gray-300: #4B4C4D; /* Was light, now dark-mid */
-  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
-  --gray-400: #89898B; /* Mid-gray, stays the same */
-  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
-  --gray-700: #D8D8D8; /* Was dark, now light */
-  --gray-900: #ECECEC; /* Was darkest, now lightest */
-
-  /* Accents are often bright enough to stay */
-  --core: #E9AC53;
-  --halo: #F8DBB0;
-
-  /* Semantic greens are adjusted for contrast */
-  --color-success: #26D07C; /* Bright, stays */
-  --secondary-green: #0DA06E; /* Bright enough, stays */
-  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
-  --green-700: #0DA06E; /* Was dark, now lighter */
-  --green-600: #26D07C; /* Was mid-dark, now brighter */
-}
-
-/* Impaired Color Theme (applies only when class is on body) */
-body.impaired-color{
-  /* Fonts typically stay the same */
-  --primary-font: 'Bukra';
-  --secondary-font: 'Dubai';
-
-  /* Text and background are inverted */
-  --text-color: #F4F4F4; /* Was dark, now very light gray */
-  --bg: #121212; /* Was light, now very dark */
-
-  /* Primary color is lightened for contrast */
-  --primary-color: #0DA06E; /* Was dark green, now a lighter green */
-
-  /* Overlays are inverted */
-  --black-transparent: rgba(255, 255, 255, 0.15); /* Was dark overlay, now light */
-
-  /* Absolute white/black are kept for reference */
-  --white: #ffffff;
-  --black: #000000;
-
-  /* Gray scale is inverted */
-  --gray-100: #2b2b2b; /* Was lightest, now a dark surface */
-  --gray-200: #1e1e1e; /* Was lightest, now a darker surface */
-  --gray-300: #4B4C4D; /* Was light, now dark-mid */
-  --gray-350: #6B6C6E; /* Was light-mid, now mid-dark */
-  --gray-400: #89898B; /* Mid-gray, stays the same */
-  --gray-600: #B5B6B7; /* Was mid-dark, now light-mid */
-  --gray-700: #D8D8D8; /* Was dark, now light */
-  --gray-900: #ECECEC; /* Was darkest, now lightest */
-
-  /* Accents are often bright enough to stay */
-  --core: #E9AC53;
-  --halo: #F8DBB0;
-
-  /* Semantic greens are adjusted for contrast */
-  --color-success: #26D07C; /* Bright, stays */
-  --secondary-green: #0DA06E; /* Bright enough, stays */
-  --green-100: #1A3D32; /* Was a very light tint, now a very dark tint */
-  --green-700: #0DA06E; /* Was dark, now lighter */
-  --green-600: #26D07C; /* Was mid-dark, now brighter */
-}
+    }
 
 
-/* Inverted Colors Theme (applies only when class is on body) */
-body.invert-colors-theme{
-  --primary-font:'Bukra';
-  --secondary-font:'Dubai';
-  
-  /* text colors flipped */
-  --text-color: #cccccc;            /* invert of #333333 */
-  --primary-color:#fef0ce;          /* invert of #005844 */
-  --black-transparent: rgba(255, 255, 255, 0.30);
-  
-  /* simple black/white flip */
-  --white:#000000;
-  --black:#ffffff;
 
-  /* grayscale inverted */
-  --gray-100:#131313;               /* invert of #ECECEC */
-  --gray-200:#0b0b0b;               /* invert of #F4F4F4 */
-  --gray-300:#272727;               /* invert of #D8D8D8 */
-  --gray-350:#4a4948;               /* invert of #B5B6B7 */
-  --gray-400:#767674;               /* invert of #89898B */
-  --gray-600:#949391;               /* invert of #6B6C6E */
-  --gray-700:#b4b3b2;               /* invert of #4B4C4D */
-  --gray-900:#ededed;               /* invert of #121212 */
+    /* Inverted Colors Theme (applies only when class is on body) */
+    body.invert-colors-theme {
+      --primary-font: 'Bukra';
+      --secondary-font: 'Dubai';
+      --text-color: #333333;
+      --primary-color: #000000;
+      --black-transparent: rgba(0, 0, 0, 0.30);
+      --white: #ffffff;
+      --black: #000000;
+      --gray-100: #ECECEC;
+      --gray-200: #F4F4F4;
+      --gray-300: #D8D8D8;
+      --gray-350: #B5B6B7;
+      --gray-400: #89898B;
+      --gray-600: #6B6C6E;
+      --gray-700: #4B4C4D;
+      --gray-900: #121212;
+      --bg: #FFFAF0;
+      /* page background */
+      --core: #E9AC53;
+      /* inner solid circle */
+      --halo: #F8DBB0;
+      /* middle halo */
+      --color-success: #ff99be;
+      --secondary-green: #ff99be;
+      --green-100: #f1c2d3;
+      --green-700: #ff99be;
+      --green-600: #ff99be;
+      --scroll: #cbcbcb;
+      --scroll-thumb: #acacac;
+    }
 
-  /* bg inverted */
-  --bg:#00050F;                     /* invert of #FFFAF0 */
 
-  /* page circle colors inverted */
-  --core:#1653AC;                   /* invert of #E9AC53 */
-  --halo:#07244F;                   /* invert of #F8DBB0 */
+    body.dark-theme {
+      .header-menu {
+        img {
+          filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+        }
 
-  /* status colors inverted */
-  --color-success:#a08037;          /* invert of #26D07C */
-  --secondary-green:#fef0ce;        /* invert of #0DA06E */
+      }
 
-  /* green scale inverted */
-  --green-100:#18090E;              /* invert of #E7F6F1 */
-  --green-700:#FF93BB;              /* invert of #006C44 */
-  --green-600:#FF78AA;              /* invert of #008755 */
-}
+      .dp-logo {
+        filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+      }
+
+
+      img,
+      svg {
+        filter: brightness(0) saturate(100%) invert(29%) sepia(8%) saturate(7%) hue-rotate(354deg) brightness(92%) contrast(85%) !important;
+      }
+
+      .image-color {
+        filter: grayscale(100%) !important;
+      }
+
+      .sidebar-header{
+        .toggle-btn{
+          svg{
+             filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+          }
+        }
+
+      }
+
+    }
+
+
+
+    body.green-vision {
+      .header-menu {
+        img {
+          filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+        }
+      }
+
+      .dp-logo {
+        filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+      }
+
+      img,
+      svg {
+        filter: brightness(0) saturate(100%) invert(35%) sepia(41%) saturate(1721%) hue-rotate(197deg) brightness(103%) contrast(92%) !important;
+      }
+
+      .image-color {
+        filter: grayscale(100%) !important;
+      }
+       .sidebar-header{
+        .toggle-btn{
+          svg{
+             filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+          }
+        }
+
+      }
+
+    }
+
+
+    body.invert-colors-theme {
+      .header-menu {
+        img {
+          filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+        }
+      }
+
+      .dp-logo {
+        filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+      }
+
+      img,
+      svg {
+        filter: brightness(0) saturate(100%) invert(69%) sepia(32%) saturate(807%) hue-rotate(298deg) brightness(103%) contrast(102%) !important;
+      }
+
+      .image-color {
+        filter: grayscale(100%) !important;
+      }
+       .sidebar-header{
+        .toggle-btn{
+          svg{
+             filter: brightness(0) saturate(100%) invert(90%) sepia(100%) saturate(0%) hue-rotate(252deg) brightness(107%) contrast(101%) !important;
+          }
+        }
+
+      }
+
+    }

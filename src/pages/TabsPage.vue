@@ -7,7 +7,7 @@ const tab = ref<string>('one')
 
 <template>
 
-  <v-sheet class="dp-tab dp-tab-fixed absolute top-0 left-0 right-0 w-full" >
+  <v-sheet class="dp-tab dp-tab-fixed absolute top-0 left-0 right-0 w-full" style="display: none;" >
     <div class="dp-fixed-header">
     <v-tabs
       v-model="tab"
@@ -51,7 +51,7 @@ const tab = ref<string>('one')
     </v-window>
   </v-sheet>
 
-  <!--
+
 
   <v-sheet class="dp-tab" >
     <div class="">
@@ -85,7 +85,7 @@ const tab = ref<string>('one')
     
     </v-window>
   </v-sheet>
--->
+
 </template>
 
 <style scoped>

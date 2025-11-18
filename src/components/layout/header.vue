@@ -261,14 +261,14 @@ onUnmounted(() => {
 
 <div class="flex flex-row w-full">
     <div class="w-1/3 ">
-     <img class="h-auto w-[139px] select-none" src="../../assets/images/dp-logo.png" alt="Dubai Police logo" />
+     <img class="h-auto w-[139px] select-none dp-logo" src="../../assets/images/dp-logo.png" alt="Dubai Police logo" />
   </div>
   <div class="w-2/3 flex flex-row-reverse gap-4">
 
 <div class="user-info">
   <div class="user-avatar">
    <div class="pulse">3</div>
-    <img class="h-10 w-10 rounded-full" src="../../assets/images/user-photo.jpg" alt="User Avatar" />
+    <img class="h-10 w-10 rounded-full image-color" src="../../assets/images/user-photo.jpg" alt="User Avatar" />
   </div>
 </div>
 
@@ -371,15 +371,15 @@ onUnmounted(() => {
       </div>
       <div class="expand-content text-sm">
          <div class="flex items-center gap-2">
-          <v-btn size="small" variant="tonal" @click="fontSize.decrease()">A-</v-btn>
-          <v-btn size="small" variant="tonal" @click="fontSize.reset()">Reset</v-btn>
-          <v-btn size="small" variant="tonal" @click="fontSize.increase()">A+</v-btn>
+          <v-btn class="font-size-btn" size="small" variant="tonal" @click="fontSize.decrease()">A-</v-btn>
+          <v-btn class="font-size-btn" size="small" variant="tonal" @click="fontSize.reset()">A</v-btn>
+          <v-btn class="font-size-btn" size="small" variant="tonal" @click="fontSize.increase()">A+</v-btn>
       </div>
       <v-radio-group v-model="selectedTheme" class="dp-radio-group mt-10 theme-switcher">
         <v-radio label="ألوان النظام الافتراضية" value="light-theme" ></v-radio>
         <v-radio label="عمى الألوان" value="dark-theme" ></v-radio>
         <v-radio label="ضعف البصر باللون الأخضر" value="green-vision" ></v-radio>
-        <v-radio label="ضعف البصر في اللون" value="impaired-color" ></v-radio>
+       <!-- <v-radio label="ضعف البصر في اللون" value="impaired-color" ></v-radio>-->
         <v-radio label="عكس الألوان" value="invert-colors-theme" ></v-radio>
       </v-radio-group>
 
@@ -401,7 +401,9 @@ onUnmounted(() => {
           <v-icon size="18">mdi-close</v-icon>
         </v-btn>
       </div>
-      <div class="expand-content text-sm">Place shortcuts, filters, or a mini calendar.</div>
+      <div class="expand-content text-sm">
+        <v-date-picker show-adjacent-months></v-date-picker>
+      </div>
     </div>
   </div>
 </div>

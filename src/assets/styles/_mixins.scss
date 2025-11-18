@@ -579,6 +579,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   position: relative;
+  z-index: 10;
   background:
     radial-gradient(circle at 50% 50%,
       var(--core) 0 33%,
@@ -679,3 +680,23 @@
     transform: scale(1.02);
   }
 }
+
+
+
+/*----------------------------------Scrollbar style----------------------------------*/
+
+  /* width */
+ ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  /* Track */
+ ::-webkit-scrollbar-track {
+    background:var(--scroll) !important;
+  }
+
+  /* Handle */
+ ::-webkit-scrollbar-thumb {
+    background:var(--scroll-thumb) !important;
+  }
+

@@ -122,8 +122,8 @@
 
     .header-inline-expand {
         position: absolute;
-        top: 0;
-        left: 0; // open from left to right
+        top: -10px;
+        left: -10px; // open from left to right
         z-index: 60;
         background: var(--white);
         border-radius: 12px;
@@ -171,6 +171,16 @@
         .expand-content {
             color: var(--gray-600);
             font-size: 13px;
+            .font-size-btn{
+                background:var(--white);
+                border: 1px solid var(--secondary-green);
+                min-width: 40px;
+                min-height: 40px;
+                max-width: 40px;
+                max-height: 40px;
+                border-radius: 12px;
+            }
+
         }
     }
 }
