@@ -194,12 +194,6 @@ const toggleNotificationsExpand = () => {
   closeAllExpands()
   isNotificationsExpandOpen.value = willOpen
 }
-const toggleFontExpand = () => {
-  const willOpen = !isFontExpandOpen.value
-  closeAllExpands()
-  isFontExpandOpen.value = willOpen
-}
-const closeFontExpand = () => { isFontExpandOpen.value = false }
 const toggleCheckinExpand = () => {
   const willOpen = !isCheckinExpandOpen.value
   closeAllExpands()
