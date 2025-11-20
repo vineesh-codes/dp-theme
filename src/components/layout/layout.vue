@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import AppHeader from './header.vue'
 import AppSidebar from './sidebar.vue'
 import ContentArea from './content.vue'

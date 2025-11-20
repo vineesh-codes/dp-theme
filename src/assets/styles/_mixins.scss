@@ -686,13 +686,13 @@
 /*----------------------------------Scrollbar style----------------------------------*/
 
   /* width */
- ::-webkit-scrollbar {
+ ::-webkit-scrollbar {  
     width: 5px;
   }
 
   /* Track */
  ::-webkit-scrollbar-track {
-    background:var(--scroll) !important;
+    background:var(--scroll) !important; 
   }
 
   /* Handle */
