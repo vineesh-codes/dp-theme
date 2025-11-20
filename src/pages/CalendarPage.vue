@@ -25,7 +25,7 @@ const typeToLabel: Record<CalendarView, string> = {
   'custom-weekly': 'Weekly',
 }
 const colors = [
-  'var(--primary-color)',
+  'var(--primary-color)', 
   'var(--core)',
   'var(--color-success)',
   'var(--green-100)',
