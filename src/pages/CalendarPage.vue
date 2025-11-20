@@ -21,7 +21,7 @@ const typeToLabel: Record<CalendarView, string> = {
   day: 'Day',
   '4day': '4 Days',
   category: 'Category',
-  'custom-daily': 'Daily',
+  'custom-daily': 'Daily',  
   'custom-weekly': 'Weekly',
 }
 const colors = [
