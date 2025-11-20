@@ -15,6 +15,7 @@ import SelectsPage from '../pages/SelectsPage.vue'
 import SwitchesPage from '../pages/SwitchesPage.vue'
 import SliderPage from '../pages/SliderPage.vue'
 import TextTypographyPage from '../pages/TextTypographyPage.vue'
+import CalendarPage from '../pages/CalendarPage.vue'
 
 type PageInfo = {
   id: string
@@ -107,6 +108,12 @@ const pages: Record<string, PageInfo> = {
     title: 'Switches',
     description: 'Toggle switches for binary options.',
     component: SwitchesPage,
+  },
+    '/components/calendar': {
+    id: '/components/calendar',
+    title: 'Calendar',
+    description: 'Showcase of calendar variations, states, and recommended usage.',
+    component: CalendarPage,
   },
   '/components/slider': {
     id: '/components/slider',

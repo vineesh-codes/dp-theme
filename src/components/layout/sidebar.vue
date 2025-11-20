@@ -250,6 +250,15 @@ const menu: MenuItem[] = [
         },
       },
       {
+        id: 'calendar',
+        title: 'Calendar',
+        route: '/components/calendar',
+        icon: {
+          type: 'class',
+          value: 'mdi mdi-calendar',
+        },
+      },
+      {
         id: 'slider',
         title: 'Slider',
         route: '/components/slider',
