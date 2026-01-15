@@ -4,7 +4,7 @@ import { VCalendar } from 'vuetify/labs/VCalendar'
 
 type CalendarView = 'month' | 'week' | 'day' | '4day' | 'category' | 'custom-daily' | 'custom-weekly'
 
-interface CalendarEvent {
+type CalendarEventItem = {
   name?: string
   details?: string
   color?: string
@@ -37,10 +37,10 @@ const names = ['Meeting', 'Holiday', 'PTO', 'Travel', 'Event', 'Birthday', 'Conf
 
 const focus = ref('')
 const type = ref<CalendarView>('month')
-const selectedEvent = ref<Partial<CalendarEvent>>({})
+const selectedEvent = ref<Partial<CalendarEventItem>>({})
 const selectedElement = ref<any>(null)
 const selectedOpen = ref(false)
-const events = ref<CalendarEvent[]>([])
+const events = ref<CalendarEventItem[]>([])
 
 onMounted(() => {
   calendar.value?.checkChange?.()
@@ -52,8 +52,8 @@ function viewDay (nativeEvent: Event, { date }: { date: string }) {
   focus.value = date
   type.value = 'day'
 }
-function getEventColor (event: CalendarEvent) {
-  return event.color
+function getEventColor (event: Record<string, unknown>) {
+  return (event as CalendarEventItem).color
 }
 function setToday () {
   focus.value = ''
@@ -64,9 +64,10 @@ function prev () {
 function next () {
   calendar.value?.next?.()
 }
-function showEvent (nativeEvent: Event, { event }: { event: CalendarEvent }) {
+function showEvent (nativeEvent: Event, { event }: { event: Record<string, unknown> }) {
+  const calendarEvent = event as CalendarEventItem
   const open = () => {
-    selectedEvent.value = event
+    selectedEvent.value = calendarEvent
     selectedElement.value = nativeEvent.target
     requestAnimationFrame(() => requestAnimationFrame(() => selectedOpen.value = true))
   }
@@ -79,7 +80,7 @@ function showEvent (nativeEvent: Event, { event }: { event: CalendarEvent }) {
   nativeEvent.stopPropagation()
 }
 function updateRange ({ start, end }: { start: { date: string }; end: { date: string } }) {
-  const _events: CalendarEvent[] = []
+  const _events: CalendarEventItem[] = []
   const min = new Date(`${start.date}T00:00:00`)
   const max = new Date(`${end.date}T23:59:59`)
   const days = (max.getTime() - min.getTime()) / 86400000
