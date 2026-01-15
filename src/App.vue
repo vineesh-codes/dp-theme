@@ -3,7 +3,7 @@ import DpLayout from './components/layout/layout.vue'
 </script>
 
 <template>
-  <DpLayout />
+  <DpLayout /> 
 
   
 </template>
